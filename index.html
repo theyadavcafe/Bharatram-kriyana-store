@@ -1,257 +1,121 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#14532d">
-  <title>BHARATRAM KIRYANA STORE - Digital Khata</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <style>
-    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17231b;background:#f3f7f2}
-    *{box-sizing:border-box}body{margin:0}header{background:#14532d;color:white;padding:18px 16px}
-    header h1{font-size:20px;margin:0 0 4px}header p{margin:0;opacity:.85;font-size:13px}
-    main{max-width:900px;margin:auto;padding:16px}.panel{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #15351a12}
-    h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-    input,select,button,textarea{font:inherit;width:100%;padding:11px;border:1px solid #cbd5cc;border-radius:9px;background:white}
-    button{background:#166534;color:white;border:0;font-weight:650;cursor:pointer}button.secondary{background:#e8f1e8;color:#14532d}
-    button.danger{background:#a11b1b}.muted{color:#647067;font-size:13px}.hidden{display:none!important}
-    .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.customer{border:1px solid #e0e8e0;padding:12px;border-radius:10px;margin:8px 0}
-    .customer strong{display:block}.amount{font-weight:750;color:#14532d}.history{font-size:13px;border-top:1px solid #edf0ed;padding:8px 0}
-    #status{font-size:13px;margin-top:8px;white-space:pre-wrap}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f1e8;font-size:12px}
-  </style>
-</head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071b3d"><title>BHARATRAM KIRYANA STORE | Digital Khata</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--navy:#071b3d;--navy2:#102d59;--blue:#1769e8;--gold:#f4bd35;--ink:#10203d;--muted:#6d7890;--bg:#f3f6fc;--line:#e3e9f4;--red:#c83b51;--green:#16845d;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{border:0;cursor:pointer;font-weight:700} .hidden{display:none!important}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:20px 18px 25px;border-radius:0 0 28px 28px;box-shadow:0 10px 28px #071b3d24}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:19px;font-weight:900;letter-spacing:.3px}.sub{font-size:12px;color:#d9e4f7;margin-top:4px}.logout{background:#ffffff18;color:#fff;border:1px solid #ffffff35;border-radius:12px;padding:9px 12px}
+main{max-width:760px;margin:auto;padding:16px 14px 100px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin:14px 0;box-shadow:0 7px 22px #102d590a}
+h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}.row{display:flex;align-items:center;gap:9px}.between{justify-content:space-between}.field{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#fff;color:var(--ink);outline:none}.field:focus{border-color:#80a9f3;box-shadow:0 0 0 3px #1769e814}.btn{background:var(--blue);color:#fff;padding:12px 15px;border-radius:13px}.btn.gold{background:var(--gold);color:#17213a}.btn.light{background:#edf3ff;color:#164b9b}.btn.danger{background:#fff0f1;color:var(--red)}.btn.full{width:100%}
+.login-wrap{max-width:440px;margin:12vh auto;padding:14px}.login-head{font-size:24px;font-weight:900;color:var(--navy);margin-bottom:5px}.login-card{padding:22px}.stack{display:grid;gap:10px}.searchrow{display:flex;gap:9px;margin-top:14px}.searchrow .field{flex:1;min-width:0}.plus{width:48px;min-width:48px;height:48px;border-radius:16px;background:var(--gold);color:var(--navy);font-size:27px;box-shadow:0 5px 14px #f4bd3540}
+.customer{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf0f6}.customer:last-child{border-bottom:0}.avatar{width:43px;height:43px;border-radius:15px;background:#e9f1ff;color:var(--blue);display:grid;place-items:center;font-weight:900;font-size:18px;flex-shrink:0}.customer-info{flex:1;min-width:0}.customer-name{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.customer-sub{font-size:11px;color:var(--muted);margin-top:3px}.balance{font-weight:900;color:var(--red);text-align:right;white-space:nowrap}.balance small{display:block;font-weight:500;font-size:10px;color:var(--muted)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}.nav{width:min(760px,100%);display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.nav button{background:transparent;color:var(--muted);padding:8px;border-radius:13px;font-size:12px}.nav button.active{background:#eaf1ff;color:var(--blue)}.nav span{display:block;font-size:19px;margin-bottom:2px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.stat{background:linear-gradient(145deg,#0b234b,#153d72);color:#fff;padding:14px;border-radius:16px}.stat small{display:block;color:#d5e2f7;font-size:10px}.stat strong{display:block;font-size:17px;margin-top:6px;overflow-wrap:anywhere}.section{display:none}.section.active{display:block}.quickmenu{position:absolute;right:15px;top:70px;background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:0 15px 40px #071b3d30;width:min(270px,calc(100vw - 30px));padding:7px;z-index:20}.quickmenu button{width:100%;text-align:left;padding:13px;background:white;border-radius:11px;color:var(--ink)}.quickmenu button:hover{background:#f1f5fc}.quickmenu small{display:block;color:var(--muted);font-weight:400;margin-top:3px}
+.itemrow{display:grid;grid-template-columns:1.3fr .7fr .8fr .8fr 32px;gap:6px;margin:8px 0;align-items:center}.itemrow input{min-width:0;padding:10px 7px;border:1px solid var(--line);border-radius:10px;width:100%}.remove{background:#fff0f1;color:var(--red);border-radius:9px;height:36px}.totalbox{background:#f2f6ff;border-radius:13px;padding:12px;text-align:right;font-weight:900}.historyitem{padding:12px 0;border-bottom:1px solid #edf0f6}.historyitem:last-child{border:0}.history-actions{display:flex;gap:6px;margin-top:8px}.history-actions button{padding:7px 10px;border-radius:9px;font-size:11px}.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#edf3ff;color:#2456a0}.modalback{position:fixed;inset:0;background:#071b3d88;display:grid;place-items:end center;z-index:30;padding:12px}.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:white;border-radius:22px;padding:18px}.modal h2{margin-bottom:14px}.status{font-size:12px;color:var(--muted);white-space:pre-wrap;margin:10px 2px}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+@media(max-width:430px){.stat strong{font-size:14px}.stat{padding:11px}.itemrow{grid-template-columns:1.2fr .65fr .7fr .75fr 28px}.itemrow input{font-size:12px}.brand{font-size:16px}}
+</style></head>
 <body>
-<header><h1>BHARATRAM KIRYANA STORE</h1><p>Digital Khata · Udhaar aur Vasooli</p></header>
+<section id="login" class="login-wrap">
+ <div class="login-card panel"><div class="login-head">BHARATRAM<br>KIRYANA STORE</div><p class="muted">Digital Khata · Secure shop login</p>
+ <div class="stack"><input id="email" class="field" type="email" placeholder="Email address" autocomplete="username"><input id="password" class="field" type="password" placeholder="Password" autocomplete="current-password"><button id="loginBtn" class="btn full">Login karein</button></div><div id="loginStatus" class="status"></div></div>
+</section>
+<section id="app" class="hidden">
+<header><div class="top"><div><div class="brand">BHARATRAM KIRYANA STORE</div><div class="sub">Har ghar ki zarurat, hamare paas</div></div><button id="logoutBtn" class="logout">Logout</button></div></header>
 <main>
-  <section id="login" class="panel">
-    <h2>Login</h2>
-    <p class="muted">Shop ke authorized users ke liye.</p>
-    <div class="grid"><input id="email" type="email" placeholder="Email address" autocomplete="username">
-    <input id="password" type="password" placeholder="Password" autocomplete="current-password"></div>
-    <p><button id="loginBtn">Login</button></p><div id="loginStatus" class="muted"></div>
-  </section>
-
-  <section id="app" class="hidden">
-    <div class="panel">
-      <div class="row"><h2 style="margin:0">Khata Dashboard</h2><button id="logoutBtn" class="secondary">Logout</button></div>
-      <p class="muted">Customer entries amount-only hain. Internet connection zaroori hai.</p>
-      <div class="grid">
-        <button id="exportExcel" class="secondary">Excel Download (Sabhi Records)</button>
-        <button id="exportAllPdf" class="secondary">PDF / Print (Puri History)</button>
-      </div>
-      <div class="grid">
-        <div><div class="muted">Total Udhaar</div><div id="totalPurchase" class="amount">₹0.00</div></div>
-        <div><div class="muted">Total Vasooli</div><div id="totalPaid" class="amount">₹0.00</div></div>
-        <div><div class="muted">Net Balance</div><div id="totalBalance" class="amount">₹0.00</div></div>
-      </div>
-    </div>
-    <div class="panel">
-      <h2>Naya Customer</h2>
-      <div class="grid"><input id="customerName" placeholder="Customer name"><input id="customerPhone" placeholder="Mobile number (optional)"><input id="customerAddress" placeholder="Address / pehchan (optional)"></div>
-      <p><button id="addCustomerBtn">Customer save karo</button></p>
-    </div>
-    <div class="panel">
-      <h2>Customers</h2>
-      <input id="search" placeholder="Naam ya mobile se search">
-      <div id="customerList" class="muted">Customers load ho rahe hain...</div>
-    </div>
-    <div id="ledgerPanel" class="panel hidden">
-      <div class="row"><h2 id="ledgerTitle">Customer Khata</h2><button id="closeLedger" class="secondary">Band karo</button></div>
-      <div class="grid">
-        <select id="entryType"><option value="purchase">Udhaar / Purchase (+)</option><option value="payment">Vasooli / Payment (-)</option></select>
-        <input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="Amount ₹">
-        <input id="entryNote" placeholder="Note (optional)">
-      </div>
-      <p><button id="saveEntry">Entry save karo</button></p>
-      <div id="customerBalance" class="amount"></div>
-      <p><button id="exportCustomerPdf" class="secondary">Is Customer ki PDF / Print</button></p>
-      <div id="history"></div>
-    </div>
-  </section>
-  <div id="status" class="muted"></div>
+ <section id="customersPage" class="section active">
+  <div class="row between"><div><h2>Customers / Grahak</h2><div class="muted">Apne grahakon ka khata manage karein</div></div><div style="position:relative"><button id="plusBtn" class="plus" aria-label="Quick add">＋</button><div id="quickMenu" class="quickmenu hidden"><button id="quickCustomer">👤 Naya Customer<small>Naya khata banayein</small></button><button id="quickPurchase">🧾 New Udhaar Entry<small>Customer select karke entry jodein</small></button><button id="quickPayment">💰 Receive Payment<small>Customer select karke vasooli darj karein</small></button></div></div></div>
+  <div class="searchrow"><input id="search" class="field" placeholder="🔍  Customer ka naam ya mobile search karein..."></div>
+  <div class="panel"><div class="row between"><h2>Customer List</h2><span id="customerCount" class="tag">0 Customers</span></div><div id="customerList" class="muted" style="margin-top:8px">Customers load ho rahe hain...</div></div>
+ </section>
+ <section id="reportsPage" class="section">
+  <h2>Reports & Total Hisab</h2><p class="muted">Shop ka overall hisaab</p>
+  <div class="statgrid"><div class="stat"><small>Total Udhaar</small><strong id="totalPurchase">₹0</strong></div><div class="stat"><small>Total Vasooli</small><strong id="totalPaid">₹0</strong></div><div class="stat"><small>Total Baki</small><strong id="totalBalance">₹0</strong></div></div>
+  <div class="panel stack"><h2>Reports Download</h2><button id="exportExcel" class="btn light">Excel Download</button><button id="exportPdf" class="btn light">PDF / Print Report</button></div>
+ </section>
+ <section id="settingsPage" class="section">
+  <h2>Settings</h2><div class="panel stack"><h2>Account & Data</h2><p class="muted">Sabhi 4 authorized logins ko same khate ka full access milega. Public signup band rakhein.</p><button id="exportExcel2" class="btn light">Excel Backup Download</button><button id="exportPdf2" class="btn light">PDF Report</button></div>
+ </section>
+ <section id="ledgerPage" class="section">
+  <div class="row between"><div><h2 id="ledgerTitle">Customer Khata</h2><div id="ledgerContact" class="muted"></div></div><button id="backCustomers" class="btn light">← Back</button></div>
+  <div class="panel"><div class="row between"><span class="muted">Current Baki Balance</span><button id="editCustomer" class="btn light">Edit Customer</button></div><div id="customerBalance" style="font-size:27px;font-weight:900;color:var(--navy);margin:8px 0">₹0</div><div class="twocol"><button id="ledgerAddPurchase" class="btn">＋ Udhaar Jodein</button><button id="ledgerAddPayment" class="btn gold">₹ Payment Jama</button></div></div>
+  <div class="panel"><div class="row between"><h2>Transaction History</h2><span class="tag">Khata details</span></div><div id="history"></div></div>
+  <div class="panel"><h2>Correction History</h2><p class="muted">Edit/delete ki purani details yahan dikhenगी.</p><div id="auditHistory"></div></div>
+  <div class="panel"><button id="customerPdf" class="btn light full">Customer Statement PDF / Print</button></div>
+ </section>
+ <div id="status" class="status"></div>
 </main>
-
+<nav class="bottom"><div class="nav"><button class="active" data-page="customers"><span>👥</span>Customers</button><button data-page="reports"><span>▥</span>Reports</button><button data-page="settings"><span>⚙</span>Settings</button></div></nav>
+</section>
+<div id="modalBack" class="modalback hidden"><div class="modal"><div class="row between"><h2 id="modalTitle">Add</h2><button id="modalClose" class="btn light">✕</button></div><div id="modalBody"></div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
 <script>
-/*
-  SETUP: Paste your Supabase Project URL and Publishable key below.
-  Use ONLY the publishable/anon key. Never put a secret/service_role key here.
-*/
-const SUPABASE_URL = "https://znexcksqalinbkterpmy.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xq3oBGTk0QGc3z0-vHZYBA_-yGZT70l";
-const configured = !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
-const client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
-let customers = [], selectedCustomer = null, transactions = [];
-
-const $ = id => document.getElementById(id);
-const money = n => "₹" + Number(n || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
-function msg(s){$("status").textContent=s}
-function loginMsg(s){$("loginStatus").textContent=s}
+const SUPABASE_URL="https://znexcksqalinbkterpmy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_Xq3oBGTk0QGc3z0-vHZYBA_-yGZT70l";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+const $=id=>document.getElementById(id), money=n=>"₹"+Number(n||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+let customers=[],selectedCustomer=null,transactions=[],editingTx=null,entryMode="items",realtimeChannel=null;
+function msg(s){$("status").textContent=s} function loginMsg(s){$("loginStatus").textContent=s}
 function showApp(on){$("login").classList.toggle("hidden",on);$("app").classList.toggle("hidden",!on)}
-async function currentSession(){
-  if(!configured){msg("Pehle index.html mein Supabase URL aur Publishable key add karo.");return}
-  const {data:{session}}=await client.auth.getSession();showApp(!!session);if(session) await loadCustomers();
+function page(name){document.querySelectorAll(".section").forEach(x=>x.classList.remove("active"));$(name+"Page").classList.add("active");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===name));$("quickMenu").classList.add("hidden")}
+function openModal(title,html){$("modalTitle").textContent=title;$("modalBody").innerHTML=html;$("modalBack").classList.remove("hidden")}
+function closeModal(){$("modalBack").classList.add("hidden")}
+$("modalClose").onclick=closeModal;$("modalBack").onclick=e=>{if(e.target===$("modalBack"))closeModal()};
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>page(b.dataset.page));
+$("plusBtn").onclick=()=> $("quickMenu").classList.toggle("hidden");
+$("quickCustomer").onclick=()=>customerForm();
+function chooseCustomerForEntry(type){
+  $("quickMenu").classList.add("hidden");
+  if(!customers.length){msg("Pehle naya customer banaiye.");customerForm();return}
+  const opts=customers.map(c=>`<option value="${esc(c.id)}">${esc(c.name)}${c.phone?" · "+esc(c.phone):""}</option>`).join("");
+  openModal(type==="purchase"?"Udhaar ke liye customer chunein":"Payment ke liye customer chunein",`<div class="stack"><select id="quickCustomerSelect" class="field">${opts}</select><button id="quickCustomerContinue" class="btn full">Aage badhein</button></div>`);
+  $("quickCustomerContinue").onclick=()=>{const c=customers.find(x=>String(x.id)===$("quickCustomerSelect").value);if(!c)return;selectedCustomer=c;closeModal();openLedger(c).then(()=>entryForm(type));};
 }
-$("loginBtn").onclick=async()=>{
-  if(!configured){loginMsg("Pehle index.html mein Supabase URL aur Publishable key add karo.");return}
-  loginMsg("Login ho raha hai...");
-  const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
-  if(error){loginMsg(error.message);return} loginMsg("");showApp(true);await loadCustomers();
-};
-$("logoutBtn").onclick=async()=>{await client.auth.signOut();showApp(false);};
-$("addCustomerBtn").onclick=async()=>{
-  const name=$("customerName").value.trim();if(!name){msg("Customer ka naam likho.");return}
-  const {error}=await client.from("customers").insert({name,phone:$("customerPhone").value.trim()||null,address:$("customerAddress").value.trim()||null});
-  if(error){msg(error.message);return}
-  $("customerName").value=$("customerPhone").value=$("customerAddress").value="";msg("Customer save ho gaya.");await loadCustomers();
-};
-async function loadCustomers(){
-  const {data,error}=await client.from("customers").select("*").order("name");
-  if(error){msg(error.message);return}customers=data||[];renderCustomers();await loadTotals();
+$("quickPurchase").onclick=()=>chooseCustomerForEntry("purchase");$("quickPayment").onclick=()=>chooseCustomerForEntry("payment");
+$("loginBtn").onclick=async()=>{loginMsg("Login ho raha hai...");const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});if(error){loginMsg(error.message);return}loginMsg("");showApp(true);await loadCustomers()};
+$("logoutBtn").onclick=async()=>{if(realtimeChannel){await client.removeChannel(realtimeChannel);realtimeChannel=null}await client.auth.signOut();showApp(false)};
+async function session(){const {data:{session}}=await client.auth.getSession();showApp(!!session);if(session){await loadCustomers();startRealtime()}}
+function startRealtime(){
+  if(realtimeChannel)client.removeChannel(realtimeChannel);
+  realtimeChannel=client.channel("bharatram-khata-live")
+    .on("postgres_changes",{event:"*",schema:"public",table:"customers"},()=>loadCustomers())
+    .on("postgres_changes",{event:"*",schema:"public",table:"transactions"},async(payload)=>{await loadCustomers();if(selectedCustomer)await loadLedger()})
+    .subscribe();
 }
-function renderCustomers(){
-  const q=$("search").value.toLowerCase();
-  const list=customers.filter(c=>(c.name||"").toLowerCase().includes(q)||(c.phone||"").includes(q));
-  $("customerList").innerHTML=list.length?"":"Abhi koi customer nahi hai.";
-  list.forEach(c=>{
-    const div=document.createElement("div");div.className="customer";
-    const name=document.createElement("strong");name.textContent=c.name;
-    const details=document.createElement("div");details.className="muted";details.textContent=[c.phone,c.address].filter(Boolean).join(" · ");
-    const btn=document.createElement("button");btn.className="secondary";btn.textContent="Khata kholo";btn.onclick=()=>openLedger(c);
-    div.append(name,details,btn);$("customerList").append(div);
-  });
-}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&client&&document.getElementById("app")&&!$("app").classList.contains("hidden"))loadCustomers()});
+async function loadCustomers(){const {data,error}=await client.from("customers").select("*").order("name");if(error){msg(error.message);return}customers=data||[];renderCustomers();await loadTotals()}
+function renderCustomers(){let q=$("search").value.toLowerCase();let list=customers.filter(c=>(c.name||"").toLowerCase().includes(q)||(c.phone||"").includes(q));const last=localStorage.getItem("br_last_customer");list.sort((a,b)=>Number(b.id===last)-Number(a.id===last));$("customerCount").textContent=list.length+" Customers";$("customerList").innerHTML="";if(!list.length){$("customerList").textContent="Koi customer nahi mila.";return}list.forEach(c=>{let d=document.createElement("div");d.className="customer";let av=document.createElement("div");av.className="avatar";av.textContent=(c.name||"?").trim().charAt(0).toUpperCase();let info=document.createElement("div");info.className="customer-info";let nm=document.createElement("div");nm.className="customer-name";nm.textContent=c.name;let sub=document.createElement("div");sub.className="customer-sub";sub.textContent=[c.phone,c.address].filter(Boolean).join(" · ")||"Customer";info.append(nm,sub);let bal=document.createElement("div");bal.className="balance";bal.innerHTML="<small>Baki Rakam</small>"+money(c._balance||0);d.append(av,info,bal);d.onclick=()=>openLedger(c);$("customerList").append(d)})}
 $("search").oninput=renderCustomers;
-async function loadTotals(){
-  const {data,error}=await client.from("transactions").select("type,amount");
-  if(error){msg(error.message);return}
-  let p=0,paid=0;(data||[]).forEach(t=>t.type==="purchase"?p+=Number(t.amount):paid+=Number(t.amount));
-  $("totalPurchase").textContent=money(p);$("totalPaid").textContent=money(paid);$("totalBalance").textContent=money(p-paid);
-}
-async function openLedger(c){
-  selectedCustomer=c;$("ledgerPanel").classList.remove("hidden");$("ledgerTitle").textContent=c.name;
-  await loadLedger();$("ledgerPanel").scrollIntoView({behavior:"smooth"});
-}
-$("closeLedger").onclick=()=>{$("ledgerPanel").classList.add("hidden");selectedCustomer=null};
-async function loadLedger(){
-  const {data,error}=await client.from("transactions").select("*").eq("customer_id",selectedCustomer.id).order("created_at",{ascending:false});
-  if(error){msg(error.message);return}transactions=data||[];
-  const total=transactions.reduce((s,t)=>s+(t.type==="purchase"?1:-1)*Number(t.amount),Number(selectedCustomer.opening_balance||0));
-  $("customerBalance").textContent="Current balance: "+money(total);
-  $("history").innerHTML="";
-  transactions.forEach(t=>{
-    const d=document.createElement("div");d.className="history";
-    const dt=new Date(t.created_at).toLocaleString("en-IN");
-    d.textContent=(t.type==="purchase"?"Udhaar +":"Vasooli -")+" "+money(t.amount)+" · "+dt+(t.note?" · "+t.note:"");
-    $("history").append(d);
-  });
-}
-$("saveEntry").onclick=async()=>{
-  const amount=Number($("entryAmount").value);if(!selectedCustomer||!Number.isFinite(amount)||amount<=0){msg("Sahi amount enter karo.");return}
-  const {error}=await client.from("transactions").insert({customer_id:selectedCustomer.id,type:$("entryType").value,amount,note:$("entryNote").value.trim()||null});
-  if(error){msg(error.message);return}
-  $("entryAmount").value=$("entryNote").value="";msg("Entry save ho gayi.");await loadLedger();await loadTotals();
-};
+async function loadTotals(){const {data,error}=await client.from("transactions").select("customer_id,type,amount");if(error){msg(error.message);return}let p=0,v=0;customers.forEach(c=>c._balance=Number(c.opening_balance||0));(data||[]).forEach(t=>{let a=Number(t.amount);if(t.type==="purchase")p+=a,v+=0;else v+=a;let c=customers.find(x=>x.id===t.customer_id);if(c)c._balance+=(t.type==="purchase"?a:-a)});$("totalPurchase").textContent=money(p);$("totalPaid").textContent=money(v);$("totalBalance").textContent=money(p-v);renderCustomers()}
+async function openLedger(c){selectedCustomer=c;localStorage.setItem("br_last_customer",c.id);await loadTotals();selectedCustomer=customers.find(x=>x.id===c.id)||c;$("ledgerTitle").textContent=selectedCustomer.name;$("ledgerContact").textContent=[selectedCustomer.phone,selectedCustomer.address].filter(Boolean).join(" · ");$("customerBalance").textContent=money(selectedCustomer._balance||0);page("ledger");await loadLedger()}
+$("backCustomers").onclick=()=>{page("customers");renderCustomers()};$("editCustomer").onclick=()=>customerForm(selectedCustomer);
+async function loadLedger(){if(!selectedCustomer)return;const {data,error}=await client.from("transactions").select("*").eq("customer_id",selectedCustomer.id).order("created_at",{ascending:false});if(error){msg(error.message);return}transactions=data||[];$("history").innerHTML="";if(!transactions.length)$("history").textContent="Abhi koi entry nahi hai.";transactions.forEach(t=>{let row=document.createElement("div");row.className="historyitem";let note=parseNote(t.note);let title=t.type==="purchase"?"Udhaar":"Vasooli";let detail=note.items?.length?note.items.map(i=>`${i.name} (${i.qty} × ${money(i.rate)})`).join(", "):note.text||"Amount entry";row.innerHTML=`<div class="row between"><b>${title}</b><b>${money(t.amount)}</b></div><div class="muted">${new Date(t.created_at).toLocaleString("en-IN")}</div><div style="font-size:12px;margin-top:5px"></div><div class="history-actions"><button class="btn light edit">Edit</button><button class="btn danger delete">Delete</button></div>`;row.querySelector("div.muted").textContent=new Date(t.created_at).toLocaleString("en-IN");row.querySelectorAll("div")[2].textContent=detail;row.querySelector(".edit").onclick=()=>entryForm(t.type,t);row.querySelector(".delete").onclick=()=>deleteTransaction(t);$("history").append(row)});await loadAudit()}
+function parseNote(n){try{if(n&&n.startsWith("BRITEMS:"))return JSON.parse(n.slice(8))}catch(e){}return {text:n||"",items:[]}}
+function noteFor(items,text){return items.length?"BRITEMS:"+JSON.stringify({items,text}):(text||null)}
+function customerForm(c=null){$("quickMenu").classList.add("hidden");openModal(c?"Edit Customer":"New Customer",`<div class="stack"><input id="mName" class="field" placeholder="Customer name" value="${esc(c?.name||"")}"><input id="mPhone" class="field" placeholder="Mobile number" value="${esc(c?.phone||"")}"><input id="mAddress" class="field" placeholder="Address / pehchan" value="${esc(c?.address||"")}"><button id="mSaveCustomer" class="btn full">Save Customer</button></div>`);$("mSaveCustomer").onclick=async()=>{let payload={name:$("mName").value.trim(),phone:$("mPhone").value.trim()||null,address:$("mAddress").value.trim()||null};if(!payload.name){msg("Customer ka naam zaroori hai.");return}let res;if(c){res=await client.from("customers").update(payload).eq("id",c.id)}else{res=await client.from("customers").insert(payload)}if(res.error){msg(res.error.message);return}closeModal();await loadCustomers();if(c)await openLedger(customers.find(x=>x.id===c.id));msg("Customer details save ho gayi.")}}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("ledgerAddPurchase").onclick=()=>entryForm("purchase");$("ledgerAddPayment").onclick=()=>entryForm("payment");
+function entryForm(type,t=null){editingTx=t;entryMode="items";let n=t?parseNote(t.note):{items:[],text:""};let items=n.items?.length?n.items:[{name:"",qty:1,rate:""}];let html=`<div class="stack"><label class="muted">Entry type</label><select id="mType" class="field"><option value="purchase" ${type==="purchase"?"selected":""}>Udhaar / Purchase</option><option value="payment" ${type==="payment"?"selected":""}>Vasooli / Payment</option></select><div id="modeButtons" class="twocol"><button id="itemMode" class="btn light" type="button">Item-wise</button><button id="amountMode" class="btn light" type="button">Only total amount</button></div><div id="itemsArea"><div class="muted">Samaan · Quantity · Rate · Total</div><div id="itemRows"></div><button id="addItem" class="btn light" type="button">＋ Add item</button></div><input id="mAmount" class="field ${n.items?.length?"hidden":""}" type="number" min="0.01" step="0.01" placeholder="Total amount ₹" value="${t?.amount||""}"><input id="mNote" class="field" placeholder="Note (optional)" value="${esc(n.text||"")}"><div class="totalbox">Total: <span id="computedTotal">${money(t?.amount||0)}</span></div><button id="mSaveEntry" class="btn full">${t?"Update Entry":"Save Entry"}</button></div>`;openModal(t?"Edit Transaction":"New Transaction",html);
+let currentItems=items;function drawItems(){ $("itemRows").innerHTML="";currentItems.forEach((it,i)=>{let r=document.createElement("div");r.className="itemrow";r.innerHTML=`<input placeholder="Samaan" value="${esc(it.name)}"><input type="number" min="0.01" step="any" placeholder="Qty" value="${it.qty||1}"><input type="number" min="0" step="0.01" placeholder="Rate" value="${it.rate||""}"><input disabled value="${money((Number(it.qty)||0)*(Number(it.rate)||0))}"><button class="remove" type="button">×</button>`;let ins=r.querySelectorAll("input");ins[0].oninput=()=>it.name=ins[0].value;ins[1].oninput=()=>{it.qty=ins[1].value;update()};ins[2].oninput=()=>{it.rate=ins[2].value;update()};r.querySelector("button").onclick=()=>{currentItems.splice(i,1);drawItems();update()};$("itemRows").append(r)})}
+function update(){let total=currentItems.reduce((s,i)=>s+(Number(i.qty)||0)*(Number(i.rate)||0),0);$("computedTotal").textContent=money(total);$("mAmount").value=total?total.toFixed(2):""}
+function setMode(m){entryMode=m;$("itemsArea").classList.toggle("hidden",m!=="items");$("mAmount").classList.toggle("hidden",m!=="amount");$("itemMode").classList.toggle("btn",m==="items");$("amountMode").classList.toggle("btn",m==="amount");if(m==="amount")$("computedTotal").textContent=money($("mAmount").value);}
+$("itemMode").onclick=()=>setMode("items");$("amountMode").onclick=()=>setMode("amount");$("mAmount").oninput=()=>{$("computedTotal").textContent=money($("mAmount").value)};$("addItem").onclick=()=>{currentItems.push({name:"",qty:1,rate:""});drawItems()};drawItems();setMode(n.items?.length?"items":"amount");$("mType").onchange=()=>{$("itemsArea").classList.toggle("hidden",$("mType").value==="payment");$("modeButtons").classList.toggle("hidden",$("mType").value==="payment");if($("mType").value==="payment")setMode("amount")};if(type==="payment")$("mType").onchange();
+$("mSaveEntry").onclick=async()=>{let kind=$("mType").value,itemsToSave=kind==="purchase"&&entryMode==="items"?currentItems.filter(i=>i.name.trim()&&Number(i.qty)>0&&Number(i.rate)>=0):[];if(kind==="purchase"&&entryMode==="items"&&itemsToSave.length===0){msg("Kam se kam ek item ka naam, quantity aur rate bharein.");return}let amount=entryMode==="items"&&kind==="purchase"?itemsToSave.reduce((s,i)=>s+Number(i.qty)*Number(i.rate),0):Number($("mAmount").value);if(!Number.isFinite(amount)||amount<=0){msg("Sahi amount enter karein.");return}let payload={customer_id:selectedCustomer.id,type:kind,amount,note:noteFor(itemsToSave,$("mNote").value.trim())};let result=t?await client.from("transactions").update(payload).eq("id",t.id):await client.from("transactions").insert(payload);if(result.error){msg(result.error.message);return}closeModal();msg(t?"Entry update ho gayi. Correction history database mein save hui.":"Entry save ho gayi.");await loadTotals();await loadLedger()}}
+async function deleteTransaction(t){if(!confirm("Kya aap ye entry delete karna chahte hain? Correction history save hogi."))return;let {error}=await client.from("transactions").delete().eq("id",t.id);if(error){msg(error.message);return}msg("Entry delete ho gayi. Correction history database trigger se save hui.");await loadTotals();await loadLedger()}
+async function loadAudit(){let {data,error}=await client.from("audit_logs").select("*").eq("customer_id",selectedCustomer.id).order("created_at",{ascending:false}).limit(30);$("auditHistory").innerHTML="";if(error){$("auditHistory").textContent="Correction history ke liye diye gaye SQL update ko pehle run karein.";return}if(!data?.length){$("auditHistory").textContent="Abhi koi correction nahi hui.";return}data.forEach(a=>{let d=document.createElement("div");d.className="historyitem";let heading=document.createElement("b");heading.textContent=`${a.action==="transaction_updated"?"Entry edited":a.action==="transaction_deleted"?"Entry deleted":a.action==="customer_updated"?"Customer details edited":"Record updated"} · ${new Date(a.created_at).toLocaleString("en-IN")}`;d.append(heading);const details=document.createElement("div");details.className="muted";const old=a.old_data||{},neu=a.new_data||{};if(a.record_type==="transaction"){details.textContent=`Pehle: ${old.type||"-"} ${money(old.amount||0)}${old.note?" · "+old.note:""} | Baad mein: ${neu.type||"Deleted"} ${money(neu.amount||0)}${neu.note?" · "+neu.note:""}`}else{details.textContent=`Naam: ${old.name||"-"} → ${neu.name||"(deleted)"}; Mobile: ${old.phone||"-"} → ${neu.phone||"-"}`};d.append(details);$("auditHistory").append(d)})}
+async function allRows(){let {data,error}=await client.from("transactions").select("*").order("created_at");if(error)throw error;return (data||[]).map(t=>{let c=customers.find(x=>x.id===t.customer_id)||{},n=parseNote(t.note);return {"Customer ID":String(t.customer_id),"Date":new Date(t.created_at).toLocaleString("en-IN"),"Customer":c.name||"","Mobile":c.phone||"","Type":t.type,"Amount":Number(t.amount),"Items":(n.items||[]).map(i=>`${i.name} ${i.qty}x${i.rate}`).join("; "),"Note":n.text||""}})}
+async function exportExcel(){try{await loadCustomers();let rows=await allRows();let wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows.length?rows:[{Message:"No entries"}]),"Transactions");XLSX.writeFile(wb,"Bharatram_Khata.xlsx")}catch(e){msg(e.message)}}
+function pdf(rows,title,file){if(!window.jspdf?.jsPDF||!window.jspdf.jsPDF.API.autoTable){msg("PDF library load nahi hui. Internet check karke dobara try karein.");return}let {jsPDF}=window.jspdf,doc=new jsPDF({orientation:"landscape"});doc.setFontSize(15);doc.text("BHARATRAM KIRYANA STORE",14,14);doc.setFontSize(11);doc.text(title,14,22);doc.autoTable({startY:28,head:[["Date","Customer","Mobile","Type","Amount","Items / Note"]],body:rows.map(r=>[r.Date,r.Customer,r.Mobile,r.Type,"Rs. "+r.Amount,r.Items||r.Note]),styles:{fontSize:8},headStyles:{fillColor:[11,35,75]}});doc.save(file)}
+async function exportPdf(){try{await loadCustomers();pdf(await allRows(),"All customer ledger","Bharatram_Report.pdf")}catch(e){msg(e.message)}}
+$("exportExcel").onclick=$("exportExcel2").onclick=exportExcel;$("exportPdf").onclick=$("exportPdf2").onclick=exportPdf;
+$("customerPdf").onclick=async()=>{try{let rows=await allRows();pdf(rows.filter(r=>r["Customer ID"]===String(selectedCustomer.id)),"Customer statement - "+selectedCustomer.name,"Customer_Khata.pdf")}catch(e){msg(e.message)}};
+client.auth.onAuthStateChange((event,s)=>{showApp(!!s);if(event==="SIGNED_IN"&&s){loadCustomers();startRealtime()}else if(event==="SIGNED_OUT"&&realtimeChannel){client.removeChannel(realtimeChannel);realtimeChannel=null}});session();
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 
-function safeFilePart(value){
-  return String(value || "report").replace(/[^a-z0-9-_]+/gi,"_").replace(/^_+|_+$/g,"") || "report";
-}
-function transactionRows(rows){
-  const byId = new Map(customers.map(c => [String(c.id), c]));
-  return rows.map(t => {
-    const c = byId.get(String(t.customer_id)) || {};
-    return {
-      "Date & Time": t.created_at ? new Date(t.created_at).toLocaleString("en-IN") : "",
-      "Customer Name": c.name || "Unknown customer",
-      "Mobile": c.phone || "",
-      "Address": c.address || "",
-      "Type": t.type === "purchase" ? "Udhaar / Purchase" : "Vasooli / Payment",
-      "Amount (INR)": Number(t.amount || 0),
-      "Note": t.note || ""
-    };
-  });
-}
-async function fetchAllTransactions(){
-  const {data,error} = await client.from("transactions").select("*").order("created_at",{ascending:true});
-  if(error) throw error;
-  return data || [];
-}
-$("exportExcel").onclick = async () => {
-  try {
-    msg("Excel report taiyar ho rahi hai...");
-    await loadCustomers();
-    const rows = transactionRows(await fetchAllTransactions());
-    const customerRows = customers.map(c => ({"Customer Name":c.name||"", "Mobile":c.phone||"", "Address":c.address||"", "Opening Balance (INR)":Number(c.opening_balance||0)}));
-    const wb = XLSX.utils.book_new();
-    const ws1 = XLSX.utils.json_to_sheet(rows.length ? rows : [{"Message":"Abhi koi transaction nahi hai"}]);
-    const ws2 = XLSX.utils.json_to_sheet(customerRows.length ? customerRows : [{"Message":"Abhi koi customer nahi hai"}]);
-    XLSX.utils.book_append_sheet(wb,ws1,"Transaction History");
-    XLSX.utils.book_append_sheet(wb,ws2,"Customers");
-    XLSX.writeFile(wb,"Bharatram_Khata_"+new Date().toISOString().slice(0,10)+".xlsx");
-    msg("Excel file download ho gayi.");
-  } catch(e) { msg("Excel export error: "+(e.message||e)); }
-};
-function downloadPdf(title, rows, filename){
-  if (!window.jspdf || !window.jspdf.jsPDF) {
-    msg("PDF library load nahi hui. Internet check karke dobara try karo.");
-    return;
-  }
-  const { jsPDF } = window.jspdf;
-  const doc = new jsPDF({orientation:"landscape", unit:"mm", format:"a4"});
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(16);
-  doc.text("BHARATRAM KIRYANA STORE", 14, 15);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(12);
-  doc.text(title, 14, 23);
-  doc.setFontSize(9);
-  doc.text("Report date: " + new Date().toLocaleString("en-IN"), 14, 29);
-  const body = rows.length ? rows.map(r => [
-    String(r["Date & Time"] || ""), String(r["Customer Name"] || ""),
-    String(r["Mobile"] || ""), String(r["Type"] || ""),
-    "Rs. " + Number(r["Amount (INR)"] || 0).toFixed(2), String(r["Note"] || "")
-  ]) : [["", "", "", "", "", "No transactions found"]];
-  doc.autoTable({
-    startY: 34,
-    head: [["Date & Time", "Customer", "Mobile", "Type", "Amount", "Note"]],
-    body,
-    styles: {font:"helvetica", fontSize:8, cellPadding:2, overflow:"linebreak"},
-    headStyles: {fillColor:[22,101,52]},
-    margin: {left:14, right:14}
-  });
-  doc.save(filename);
-  msg("PDF download shuru ho gaya.");
-}
-$("exportAllPdf").onclick = async () => {
-  try {
-    msg("Puri history taiyar ho rahi hai...");
-    await loadCustomers();
-    downloadPdf("All Customer Transaction History",transactionRows(await fetchAllTransactions()),"Bharatram_All_History.pdf");
-  } catch(e) { msg("PDF report error: "+(e.message||e)); }
-};
-$("exportCustomerPdf").onclick = async () => {
-  if(!selectedCustomer) { msg("Pehle customer ka khata kholo."); return; }
-  try {
-    const {data,error} = await client.from("transactions").select("*").eq("customer_id",selectedCustomer.id).order("created_at",{ascending:true});
-    if(error) throw error;
-    const rows = (data||[]).map(t => ({
-      "Date & Time":t.created_at ? new Date(t.created_at).toLocaleString("en-IN") : "",
-      "Customer Name":selectedCustomer.name,
-      "Mobile":selectedCustomer.phone||"",
-      "Type":t.type === "purchase" ? "Udhaar / Purchase" : "Vasooli / Payment",
-      "Amount (INR)":Number(t.amount||0),
-      "Note":t.note||""
-    }));
-    downloadPdf("Customer Statement - "+selectedCustomer.name,rows,"Bharatram_"+safeFilePart(selectedCustomer.name)+"_Statement.pdf");
-  } catch(e) { msg("Customer PDF error: "+(e.message||e)); }
-};
-
-client?.auth.onAuthStateChange((_event,session)=>{showApp(!!session);if(session)loadCustomers()});
-currentSession();
-if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-</script>
-</body>
-</html>
+</script></body></html>
