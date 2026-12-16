@@ -36,6 +36,10 @@
       <div class="row"><h2 style="margin:0">Khata Dashboard</h2><button id="logoutBtn" class="secondary">Logout</button></div>
       <p class="muted">Customer entries amount-only hain. Internet connection zaroori hai.</p>
       <div class="grid">
+        <button id="exportExcel" class="secondary">Excel Download (Sabhi Records)</button>
+        <button id="exportAllPdf" class="secondary">PDF / Print (Puri History)</button>
+      </div>
+      <div class="grid">
         <div><div class="muted">Total Udhaar</div><div id="totalPurchase" class="amount">₹0.00</div></div>
         <div><div class="muted">Total Vasooli</div><div id="totalPaid" class="amount">₹0.00</div></div>
         <div><div class="muted">Net Balance</div><div id="totalBalance" class="amount">₹0.00</div></div>
@@ -60,6 +64,7 @@
       </div>
       <p><button id="saveEntry">Entry save karo</button></p>
       <div id="customerBalance" class="amount"></div>
+      <p><button id="exportCustomerPdf" class="secondary">Is Customer ki PDF / Print</button></p>
       <div id="history"></div>
     </div>
   </section>
@@ -67,6 +72,7 @@
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
 /*
   SETUP: Paste your Supabase Project URL and Publishable key below.
@@ -147,6 +153,78 @@ $("saveEntry").onclick=async()=>{
   if(error){msg(error.message);return}
   $("entryAmount").value=$("entryNote").value="";msg("Entry save ho gayi.");await loadLedger();await loadTotals();
 };
+
+function safeFilePart(value){
+  return String(value || "report").replace(/[^a-z0-9-_]+/gi,"_").replace(/^_+|_+$/g,"") || "report";
+}
+function transactionRows(rows){
+  const byId = new Map(customers.map(c => [String(c.id), c]));
+  return rows.map(t => {
+    const c = byId.get(String(t.customer_id)) || {};
+    return {
+      "Date & Time": t.created_at ? new Date(t.created_at).toLocaleString("en-IN") : "",
+      "Customer Name": c.name || "Unknown customer",
+      "Mobile": c.phone || "",
+      "Address": c.address || "",
+      "Type": t.type === "purchase" ? "Udhaar / Purchase" : "Vasooli / Payment",
+      "Amount (INR)": Number(t.amount || 0),
+      "Note": t.note || ""
+    };
+  });
+}
+async function fetchAllTransactions(){
+  const {data,error} = await client.from("transactions").select("*").order("created_at",{ascending:true});
+  if(error) throw error;
+  return data || [];
+}
+$("exportExcel").onclick = async () => {
+  try {
+    msg("Excel report taiyar ho rahi hai...");
+    await loadCustomers();
+    const rows = transactionRows(await fetchAllTransactions());
+    const customerRows = customers.map(c => ({"Customer Name":c.name||"", "Mobile":c.phone||"", "Address":c.address||"", "Opening Balance (INR)":Number(c.opening_balance||0)}));
+    const wb = XLSX.utils.book_new();
+    const ws1 = XLSX.utils.json_to_sheet(rows.length ? rows : [{"Message":"Abhi koi transaction nahi hai"}]);
+    const ws2 = XLSX.utils.json_to_sheet(customerRows.length ? customerRows : [{"Message":"Abhi koi customer nahi hai"}]);
+    XLSX.utils.book_append_sheet(wb,ws1,"Transaction History");
+    XLSX.utils.book_append_sheet(wb,ws2,"Customers");
+    XLSX.writeFile(wb,"Bharatram_Khata_"+new Date().toISOString().slice(0,10)+".xlsx");
+    msg("Excel file download ho gayi.");
+  } catch(e) { msg("Excel export error: "+(e.message||e)); }
+};
+function printReport(title, rows){
+  const esc = v => String(v ?? "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+  const body = rows.length ? rows.map(r => `<tr><td>${esc(r["Date & Time"])}</td><td>${esc(r["Customer Name"])}</td><td>${esc(r["Mobile"])}</td><td>${esc(r["Type"])}</td><td style="text-align:right">₹${Number(r["Amount (INR)"]||0).toFixed(2)}</td><td>${esc(r["Note"])}</td></tr>`).join("") : '<tr><td colspan="6">Koi transaction nahi mila.</td></tr>';
+  const w = window.open("","_blank");
+  if(!w){ msg("Popup blocked hai. Browser mein pop-ups allow karke dobara try karo."); return; }
+  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#17231b}h1{font-size:20px}p{color:#555}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #bbb;padding:7px;text-align:left}th{background:#e8f1e8}@media print{button{display:none}}</style></head><body><h1>BHARATRAM KIRYANA STORE</h1><h2>${esc(title)}</h2><p>Report date: ${new Date().toLocaleString("en-IN")}</p><button onclick="window.print()">Print / Save as PDF</button><table><thead><tr><th>Date & Time</th><th>Customer</th><th>Mobile</th><th>Type</th><th>Amount</th><th>Note</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
+  w.document.close();
+}
+$("exportAllPdf").onclick = async () => {
+  try {
+    msg("Puri history taiyar ho rahi hai...");
+    await loadCustomers();
+    printReport("All Customer Transaction History",transactionRows(await fetchAllTransactions()));
+    msg("PDF ke liye print window khul gayi. Print mein Save as PDF chuno.");
+  } catch(e) { msg("PDF report error: "+(e.message||e)); }
+};
+$("exportCustomerPdf").onclick = async () => {
+  if(!selectedCustomer) { msg("Pehle customer ka khata kholo."); return; }
+  try {
+    const {data,error} = await client.from("transactions").select("*").eq("customer_id",selectedCustomer.id).order("created_at",{ascending:true});
+    if(error) throw error;
+    const rows = (data||[]).map(t => ({
+      "Date & Time":t.created_at ? new Date(t.created_at).toLocaleString("en-IN") : "",
+      "Customer Name":selectedCustomer.name,
+      "Mobile":selectedCustomer.phone||"",
+      "Type":t.type === "purchase" ? "Udhaar / Purchase" : "Vasooli / Payment",
+      "Amount (INR)":Number(t.amount||0),
+      "Note":t.note||""
+    }));
+    printReport("Customer Statement - "+selectedCustomer.name,rows);
+  } catch(e) { msg("Customer PDF error: "+(e.message||e)); }
+};
+
 client?.auth.onAuthStateChange((_event,session)=>{showApp(!!session);if(session)loadCustomers()});
 currentSession();
 if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
