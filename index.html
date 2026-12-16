@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#14532d">
+  <title>BHARATRAM KIRYANA STORE - Digital Khata</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#17231b;background:#f3f7f2}
+    *{box-sizing:border-box}body{margin:0}header{background:#14532d;color:white;padding:18px 16px}
+    header h1{font-size:20px;margin:0 0 4px}header p{margin:0;opacity:.85;font-size:13px}
+    main{max-width:900px;margin:auto;padding:16px}.panel{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 12px #15351a12}
+    h2{font-size:17px;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    input,select,button,textarea{font:inherit;width:100%;padding:11px;border:1px solid #cbd5cc;border-radius:9px;background:white}
+    button{background:#166534;color:white;border:0;font-weight:650;cursor:pointer}button.secondary{background:#e8f1e8;color:#14532d}
+    button.danger{background:#a11b1b}.muted{color:#647067;font-size:13px}.hidden{display:none!important}
+    .row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.customer{border:1px solid #e0e8e0;padding:12px;border-radius:10px;margin:8px 0}
+    .customer strong{display:block}.amount{font-weight:750;color:#14532d}.history{font-size:13px;border-top:1px solid #edf0ed;padding:8px 0}
+    #status{font-size:13px;margin-top:8px;white-space:pre-wrap}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#e8f1e8;font-size:12px}
+  </style>
+</head>
+<body>
+<header><h1>BHARATRAM KIRYANA STORE</h1><p>Digital Khata · Udhaar aur Vasooli</p></header>
+<main>
+  <section id="login" class="panel">
+    <h2>Login</h2>
+    <p class="muted">Shop ke authorized users ke liye.</p>
+    <div class="grid"><input id="email" type="email" placeholder="Email address" autocomplete="username">
+    <input id="password" type="password" placeholder="Password" autocomplete="current-password"></div>
+    <p><button id="loginBtn">Login</button></p><div id="loginStatus" class="muted"></div>
+  </section>
+
+  <section id="app" class="hidden">
+    <div class="panel">
+      <div class="row"><h2 style="margin:0">Khata Dashboard</h2><button id="logoutBtn" class="secondary">Logout</button></div>
+      <p class="muted">Customer entries amount-only hain. Internet connection zaroori hai.</p>
+      <div class="grid">
+        <div><div class="muted">Total Udhaar</div><div id="totalPurchase" class="amount">₹0.00</div></div>
+        <div><div class="muted">Total Vasooli</div><div id="totalPaid" class="amount">₹0.00</div></div>
+        <div><div class="muted">Net Balance</div><div id="totalBalance" class="amount">₹0.00</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Naya Customer</h2>
+      <div class="grid"><input id="customerName" placeholder="Customer name"><input id="customerPhone" placeholder="Mobile number (optional)"><input id="customerAddress" placeholder="Address / pehchan (optional)"></div>
+      <p><button id="addCustomerBtn">Customer save karo</button></p>
+    </div>
+    <div class="panel">
+      <h2>Customers</h2>
+      <input id="search" placeholder="Naam ya mobile se search">
+      <div id="customerList" class="muted">Customers load ho rahe hain...</div>
+    </div>
+    <div id="ledgerPanel" class="panel hidden">
+      <div class="row"><h2 id="ledgerTitle">Customer Khata</h2><button id="closeLedger" class="secondary">Band karo</button></div>
+      <div class="grid">
+        <select id="entryType"><option value="purchase">Udhaar / Purchase (+)</option><option value="payment">Vasooli / Payment (-)</option></select>
+        <input id="entryAmount" type="number" min="0.01" step="0.01" placeholder="Amount ₹">
+        <input id="entryNote" placeholder="Note (optional)">
+      </div>
+      <p><button id="saveEntry">Entry save karo</button></p>
+      <div id="customerBalance" class="amount"></div>
+      <div id="history"></div>
+    </div>
+  </section>
+  <div id="status" class="muted"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/*
+  SETUP: Paste your Supabase Project URL and Publishable key below.
+  Use ONLY the publishable/anon key. Never put a secret/service_role key here.
+*/
+const SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
+const SUPABASE_PUBLISHABLE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
+const configured = !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
+const client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let customers = [], selectedCustomer = null, transactions = [];
+
+const $ = id => document.getElementById(id);
+const money = n => "₹" + Number(n || 0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+function msg(s){$("status").textContent=s}
+function loginMsg(s){$("loginStatus").textContent=s}
+function showApp(on){$("login").classList.toggle("hidden",on);$("app").classList.toggle("hidden",!on)}
+async function currentSession(){
+  if(!configured){msg("Pehle index.html mein Supabase URL aur Publishable key add karo.");return}
+  const {data:{session}}=await client.auth.getSession();showApp(!!session);if(session) await loadCustomers();
+}
+$("loginBtn").onclick=async()=>{
+  if(!configured){loginMsg("Pehle index.html mein Supabase URL aur Publishable key add karo.");return}
+  loginMsg("Login ho raha hai...");
+  const {error}=await client.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});
+  if(error){loginMsg(error.message);return} loginMsg("");showApp(true);await loadCustomers();
+};
+$("logoutBtn").onclick=async()=>{await client.auth.signOut();showApp(false);};
+$("addCustomerBtn").onclick=async()=>{
+  const name=$("customerName").value.trim();if(!name){msg("Customer ka naam likho.");return}
+  const {error}=await client.from("customers").insert({name,phone:$("customerPhone").value.trim()||null,address:$("customerAddress").value.trim()||null});
+  if(error){msg(error.message);return}
+  $("customerName").value=$("customerPhone").value=$("customerAddress").value="";msg("Customer save ho gaya.");await loadCustomers();
+};
+async function loadCustomers(){
+  const {data,error}=await client.from("customers").select("*").order("name");
+  if(error){msg(error.message);return}customers=data||[];renderCustomers();await loadTotals();
+}
+function renderCustomers(){
+  const q=$("search").value.toLowerCase();
+  const list=customers.filter(c=>(c.name||"").toLowerCase().includes(q)||(c.phone||"").includes(q));
+  $("customerList").innerHTML=list.length?"":"Abhi koi customer nahi hai.";
+  list.forEach(c=>{
+    const div=document.createElement("div");div.className="customer";
+    const name=document.createElement("strong");name.textContent=c.name;
+    const details=document.createElement("div");details.className="muted";details.textContent=[c.phone,c.address].filter(Boolean).join(" · ");
+    const btn=document.createElement("button");btn.className="secondary";btn.textContent="Khata kholo";btn.onclick=()=>openLedger(c);
+    div.append(name,details,btn);$("customerList").append(div);
+  });
+}
+$("search").oninput=renderCustomers;
+async function loadTotals(){
+  const {data,error}=await client.from("transactions").select("type,amount");
+  if(error){msg(error.message);return}
+  let p=0,paid=0;(data||[]).forEach(t=>t.type==="purchase"?p+=Number(t.amount):paid+=Number(t.amount));
+  $("totalPurchase").textContent=money(p);$("totalPaid").textContent=money(paid);$("totalBalance").textContent=money(p-paid);
+}
+async function openLedger(c){
+  selectedCustomer=c;$("ledgerPanel").classList.remove("hidden");$("ledgerTitle").textContent=c.name;
+  await loadLedger();$("ledgerPanel").scrollIntoView({behavior:"smooth"});
+}
+$("closeLedger").onclick=()=>{$("ledgerPanel").classList.add("hidden");selectedCustomer=null};
+async function loadLedger(){
+  const {data,error}=await client.from("transactions").select("*").eq("customer_id",selectedCustomer.id).order("created_at",{ascending:false});
+  if(error){msg(error.message);return}transactions=data||[];
+  const total=transactions.reduce((s,t)=>s+(t.type==="purchase"?1:-1)*Number(t.amount),Number(selectedCustomer.opening_balance||0));
+  $("customerBalance").textContent="Current balance: "+money(total);
+  $("history").innerHTML="";
+  transactions.forEach(t=>{
+    const d=document.createElement("div");d.className="history";
+    const dt=new Date(t.created_at).toLocaleString("en-IN");
+    d.textContent=(t.type==="purchase"?"Udhaar +":"Vasooli -")+" "+money(t.amount)+" · "+dt+(t.note?" · "+t.note:"");
+    $("history").append(d);
+  });
+}
+$("saveEntry").onclick=async()=>{
+  const amount=Number($("entryAmount").value);if(!selectedCustomer||!Number.isFinite(amount)||amount<=0){msg("Sahi amount enter karo.");return}
+  const {error}=await client.from("transactions").insert({customer_id:selectedCustomer.id,type:$("entryType").value,amount,note:$("entryNote").value.trim()||null});
+  if(error){msg(error.message);return}
+  $("entryAmount").value=$("entryNote").value="";msg("Entry save ho gayi.");await loadLedger();await loadTotals();
+};
+client?.auth.onAuthStateChange((_event,session)=>{showApp(!!session);if(session)loadCustomers()});
+currentSession();
+if("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
