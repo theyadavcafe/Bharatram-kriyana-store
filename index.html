@@ -72,8 +72,8 @@
   SETUP: Paste your Supabase Project URL and Publishable key below.
   Use ONLY the publishable/anon key. Never put a secret/service_role key here.
 */
-const SUPABASE_URL = "PASTE_PROJECT_URL_HERE";
-const SUPABASE_PUBLISHABLE_KEY = "PASTE_PUBLISHABLE_KEY_HERE";
+const SUPABASE_URL = "https://znexcksqalinbkterpmy.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_Xq3oBGTk0QGc3z0-vHZYBA_-yGZT70l";
 const configured = !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
 const client = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
 let customers = [], selectedCustomer = null, transactions = [];
