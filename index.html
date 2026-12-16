@@ -73,6 +73,8 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
 <script>
 /*
   SETUP: Paste your Supabase Project URL and Publishable key below.
@@ -192,20 +194,42 @@ $("exportExcel").onclick = async () => {
     msg("Excel file download ho gayi.");
   } catch(e) { msg("Excel export error: "+(e.message||e)); }
 };
-function printReport(title, rows){
-  const esc = v => String(v ?? "").replace(/[&<>"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
-  const body = rows.length ? rows.map(r => `<tr><td>${esc(r["Date & Time"])}</td><td>${esc(r["Customer Name"])}</td><td>${esc(r["Mobile"])}</td><td>${esc(r["Type"])}</td><td style="text-align:right">₹${Number(r["Amount (INR)"]||0).toFixed(2)}</td><td>${esc(r["Note"])}</td></tr>`).join("") : '<tr><td colspan="6">Koi transaction nahi mila.</td></tr>';
-  const w = window.open("","_blank");
-  if(!w){ msg("Popup blocked hai. Browser mein pop-ups allow karke dobara try karo."); return; }
-  w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(title)}</title><style>body{font-family:Arial,sans-serif;padding:20px;color:#17231b}h1{font-size:20px}p{color:#555}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #bbb;padding:7px;text-align:left}th{background:#e8f1e8}@media print{button{display:none}}</style></head><body><h1>BHARATRAM KIRYANA STORE</h1><h2>${esc(title)}</h2><p>Report date: ${new Date().toLocaleString("en-IN")}</p><button onclick="window.print()">Print / Save as PDF</button><table><thead><tr><th>Date & Time</th><th>Customer</th><th>Mobile</th><th>Type</th><th>Amount</th><th>Note</th></tr></thead><tbody>${body}</tbody></table><script>window.onload=()=>setTimeout(()=>window.print(),300)<\/script></body></html>`);
-  w.document.close();
+function downloadPdf(title, rows, filename){
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    msg("PDF library load nahi hui. Internet check karke dobara try karo.");
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({orientation:"landscape", unit:"mm", format:"a4"});
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(16);
+  doc.text("BHARATRAM KIRYANA STORE", 14, 15);
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(12);
+  doc.text(title, 14, 23);
+  doc.setFontSize(9);
+  doc.text("Report date: " + new Date().toLocaleString("en-IN"), 14, 29);
+  const body = rows.length ? rows.map(r => [
+    String(r["Date & Time"] || ""), String(r["Customer Name"] || ""),
+    String(r["Mobile"] || ""), String(r["Type"] || ""),
+    "Rs. " + Number(r["Amount (INR)"] || 0).toFixed(2), String(r["Note"] || "")
+  ]) : [["", "", "", "", "", "No transactions found"]];
+  doc.autoTable({
+    startY: 34,
+    head: [["Date & Time", "Customer", "Mobile", "Type", "Amount", "Note"]],
+    body,
+    styles: {font:"helvetica", fontSize:8, cellPadding:2, overflow:"linebreak"},
+    headStyles: {fillColor:[22,101,52]},
+    margin: {left:14, right:14}
+  });
+  doc.save(filename);
+  msg("PDF download shuru ho gaya.");
 }
 $("exportAllPdf").onclick = async () => {
   try {
     msg("Puri history taiyar ho rahi hai...");
     await loadCustomers();
-    printReport("All Customer Transaction History",transactionRows(await fetchAllTransactions()));
-    msg("PDF ke liye print window khul gayi. Print mein Save as PDF chuno.");
+    downloadPdf("All Customer Transaction History",transactionRows(await fetchAllTransactions()),"Bharatram_All_History.pdf");
   } catch(e) { msg("PDF report error: "+(e.message||e)); }
 };
 $("exportCustomerPdf").onclick = async () => {
@@ -221,7 +245,7 @@ $("exportCustomerPdf").onclick = async () => {
       "Amount (INR)":Number(t.amount||0),
       "Note":t.note||""
     }));
-    printReport("Customer Statement - "+selectedCustomer.name,rows);
+    downloadPdf("Customer Statement - "+selectedCustomer.name,rows,"Bharatram_"+safeFilePart(selectedCustomer.name)+"_Statement.pdf");
   } catch(e) { msg("Customer PDF error: "+(e.message||e)); }
 };
 
