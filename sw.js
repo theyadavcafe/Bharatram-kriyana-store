@@ -1,11 +1,20 @@
 
-const CACHE = "bharatram-khata-v2";
+const CACHE = "bharatram-khata-pwa-v3";
+
+const APP_FILES = [
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png"
+];
 
 self.addEventListener("install", event => {
   self.skipWaiting();
+
   event.waitUntil(
     caches.open(CACHE).then(cache =>
-      cache.addAll(["./", "./index.html", "./manifest.webmanifest"])
+      cache.addAll(APP_FILES)
     )
   );
 });
@@ -14,36 +23,51 @@ self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys().then(keys =>
       Promise.all(
-        keys.filter(key => key !== CACHE).map(key => caches.delete(key))
+        keys.filter(key => key !== CACHE)
+          .map(key => caches.delete(key))
       )
-    )
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", event => {
-  if (event.request.method !== "GET") return;
+  const request = event.request;
 
-  const url = new URL(event.request.url);
+  if (request.method !== "GET") return;
+
+  const url = new URL(request.url);
 
   if (url.origin !== self.location.origin) return;
 
-  if (event.request.mode === "navigate" ||
-      url.pathname.endsWith(".html")) {
+  if (
+    request.mode === "navigate" ||
+    url.pathname.endsWith(".html")
+  ) {
     event.respondWith(
-      fetch(event.request).then(response => {
-        const copy = response.clone();
-        caches.open(CACHE).then(cache =>
-          cache.put(event.request, copy)
-        );
-        return response;
-      }).catch(() => caches.match(event.request))
+      fetch(request)
+        .then(response => {
+          if (response && response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then(cache =>
+              cache.put(request, copy)
+            );
+          }
+          return response;
+        })
+        .catch(async () => {
+          return (
+            await caches.match(request)
+          ) || (
+            await caches.match("./index.html")
+          );
+        })
     );
-  } else {
-    event.respondWith(
-      caches.match(event.request).then(response =>
-        response || fetch(event.request)
-      )
-    );
+    return;
   }
+
+  event.respondWith(
+    caches.match(request).then(cached =>
+      cached || fetch(request)
+    )
+  );
 });
